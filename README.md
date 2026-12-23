@@ -2,7 +2,12 @@
 
 **BrightBurrow Labs** (`support@brightburrow.org` · [brightburrowlabs.com](https://brightburrowlabs.com))
 
-Zero-axiom, zero-Mathlib, zero-`sorry`, zero-`native_decide` Lean 4 (`v4.33.1`) algebraic certificates and exact symbolic proofs addressing the **Peres Conjecture** and **Arnon-Friedman & Leditzky's Revised Peres Conjecture** ([QIQCOP Open Problem `op_ff65ae017a01688a`](https://github.com/Naixu-Guo/quantum-open-problems)):
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25550096.svg)](https://doi.org/10.5281/zenodo.25550096)
+
+- **Archival Manuscript (Zenodo):** [doi:10.5281/zenodo.25550096](https://doi.org/10.5281/zenodo.25550096) (Concept DOI: [10.5281/zenodo.25550095](https://doi.org/10.5281/zenodo.25550095))
+- **QIQCOP Progress Report (`op_ff65ae017a01688a`):** [Naixu-Guo/quantum-open-problems#231](https://github.com/Naixu-Guo/quantum-open-problems/issues/231)
+
+Zero-axiom, zero-Mathlib, zero-`sorry`, zero-`native_decide` Lean 4 (`v4.33.1`) algebraic certificates and exact symbolic proofs addressing the **Peres Conjecture** and **Arnon-Friedman & Leditzky's Revised Peres Conjecture** ([QIQCOP Open Problem `op_ff65ae017a01688a`](https://github.com/Naixu-Guo/quantum-open-problems/issues/231)):
 
 > *Does there exist a behavior with a bipartite PPT realization that certifies a strictly positive device-independent secret-key rate against general quantum adversaries with memory?*
 
@@ -28,29 +33,10 @@ This strictly surpasses all CHSH-sum bounds: on Avis–Imai–Ito–Sasaki's non
 
 ### Theorem 3 — Dimension-Independent Bounds & Exact Two-Way Zero Key in the Vértesi–Brunner $`(3,2;2,[3,2])`$ Scenario
 In the exact scenario where Vértesi and Brunner (2014) disproved the original Peres conjecture and certified DI randomness, we establish:
-1. **Universal PPT Ceiling (`lean/Cert3A_VB14_Ceiling.lean`):** An exact full-rank $`80 \times 80`$ strictly PD integer SOS certificate over $`2^{15}`$ ($`0/546`$ monomial residuals) proving across all dimensions $`d \in [2,\infty]`$:
-   ```math
-   I_{\mathrm{VB}}(\rho_{\mathrm{PPT}}) \;\le\; \frac{1}{800} \;=\; 1.25 \times 10^{-3}
-   ```
-   (over $`202\times`$ below the quantum maximum $`0.253196`$, vs. the sharp $`80\times 80`$ SDP optimum $`1.242805 \times 10^{-3}`$).
-2. **Universal Key-Table Inequalities (`lean/Cert3BC_VB14_KeyBounds.lean`):** Exact $`41 \times 41`$ and $`53 \times 53`$ integer SOS certificates ($`0/546`$ residuals each) proving for every PPT state in every dimension $`d \in [2,\infty]`$ and every $`x \in \{0,1,2\}`$:
-   ```math
-   p(0,1 \mid x, 1) \;\ge\; 20\,I_{\mathrm{VB}}, \qquad p(1,1 \mid x, 1) \;\ge\; 100\,I_{\mathrm{VB}}.
-   ```
-3. **Dimension-Independent Impossibility of One-Way DIQKD:** Combining these certificates with an explicit two-qubit tilted-state hyperbola attack $`(q_0 - v)(q_1 - v) = 2v^2`$ and our exact Binary Degradedness Lemma proves
-   ```math
-   K_{\mathrm{DI}}^{A \to B}(I_{\mathrm{VB}}, P_{x,1}) \;=\; K_{\mathrm{DI}}^{B \to A}(I_{\mathrm{VB}}, P_{x,1}) \;=\; 0
-   ```
-   under arbitrary one-way noisy preprocessing across all dimensions $`d \in [2,\infty]`$ whenever $`p_{00} \ge \frac{6}{5} I_{\mathrm{VB}}`$, and exact two-way zero key $`K_{\mathrm{DI}}^{\leftrightarrow}(I_{\mathrm{VB}}, P_{x,1}) = 0`$ whenever $`p_{00} \ge (1+\sqrt{2})v`$ and $`p_{01} p_{10} \ge (3+2\sqrt{2})v^2`$ ($`98.2\times`$ margin on Vértesi–Brunner's behavior).
-4. **Exact Full-Statistics Two-Way Zero Key on Vértesi & Brunner's $`3\times 3`$ Behavior (`lean/Cert3D_VB14_FullTwoWay.lean`):** Verified in exact algebraic arithmetic over $`\mathbb{Z}[\sqrt{42}, \sqrt{131}]`$, stripping off the fourth eigencomponent of $`\rho_{\mathrm{VB14}}`$ yields the exact identity across all $`30`$ probabilities:
-   ```math
-   P_{\mathrm{VB14}} \;=\; \frac{27}{6884}\, P(|\psi_4\rangle) \;+\; \sum_{k=0}^{4} \lambda_k^{\mathrm{loc}}\, \bar{v}_k \qquad (\lambda_k^{\mathrm{loc}} > 0),
-   ```
-   where $`\bar{v}_0,\dots,\bar{v}_4`$ are $`5`$ explicit $`S_3`$-orbits of $`18`$ deterministic local vertices. Coarsening Eve's classical label proves exact zero two-way intrinsic information $`I(A_x : B_y \downarrow E) = 0`$, hence
-   ```math
-   K_{\mathrm{DI}}^{\leftrightarrow}(P_{\mathrm{VB14}};\, x, y) \;=\; 0 \qquad \forall (x,y) \in \{0,1,2\} \times \{0,1\}
-   ```
-   across all six key pairs ($`15.0\times`$ safety factor on $`y=1`$, $`18.8\times`$ on $`y=0`$, and up to $`73.0\times`$ at optimized $`q = 1/500`$).
+1. **Universal PPT Ceiling (`lean/Cert3A_VB14_Ceiling.lean`):** An exact full-rank $`80 \times 80`$ strictly PD integer SOS certificate over $`2^{15}`$ ($`0/546`$ monomial residuals) proving $`I_{\mathrm{VB}}(\rho_{\mathrm{PPT}}) \le \frac{1}{800} = 1.25 \times 10^{-3}`$ across all dimensions $`d \in [2,\infty]`$ (over $`202\times`$ below the quantum maximum $`0.253196`$, vs. the sharp $`80\times 80`$ SDP optimum $`1.242805 \times 10^{-3}`$).
+2. **Universal Key-Table Inequalities (`lean/Cert3BC_VB14_KeyBounds.lean`):** Exact $`41 \times 41`$ and $`53 \times 53`$ integer SOS certificates ($`0/546`$ residuals each) proving $`p(0,1 \mid x, 1) \ge 20\,I_{\mathrm{VB}}`$ and $`p(1,1 \mid x, 1) \ge 100\,I_{\mathrm{VB}}`$ for every PPT state in every dimension $`d \in [2,\infty]`$ and every $`x \in \{0,1,2\}`$.
+3. **Dimension-Independent Impossibility of One-Way DIQKD:** Combining these certificates with an explicit two-qubit tilted-state hyperbola attack $`(q_0 - v)(q_1 - v) = 2v^2`$ and our exact Binary Degradedness Lemma proves $`K_{\mathrm{DI}}^{A \to B}(I_{\mathrm{VB}}, P_{x,1}) = K_{\mathrm{DI}}^{B \to A}(I_{\mathrm{VB}}, P_{x,1}) = 0`$ under arbitrary one-way noisy preprocessing across all dimensions $`d \in [2,\infty]`$ whenever $`p_{00} \ge \frac{6}{5} I_{\mathrm{VB}}`$, and exact two-way zero key $`K_{\mathrm{DI}}^{\leftrightarrow}(I_{\mathrm{VB}}, P_{x,1}) = 0`$ whenever $`p_{00} \ge (1+\sqrt{2})v`$ and $`p_{01} p_{10} \ge (3+2\sqrt{2})v^2`$ ($`98.2\times`$ margin on Vértesi–Brunner's behavior).
+4. **Exact Full-Statistics Two-Way Zero Key on Vértesi & Brunner's $`3\times 3`$ Behavior (`lean/Cert3D_VB14_FullTwoWay.lean`):** Verified in exact algebraic arithmetic over $`\mathbb{Z}[\sqrt{42}, \sqrt{131}]`$, stripping off the fourth eigencomponent of $`\rho_{\mathrm{VB14}}`$ yields the exact identity $`P_{\mathrm{VB14}} = \frac{27}{6884}\, P(|\psi_4\rangle) + \sum_{k=0}^{4} \lambda_k^{\mathrm{loc}}\, \bar{v}_k`$ ($`\lambda_k^{\mathrm{loc}} > 0`$) across all $`30`$ probabilities, where $`\bar{v}_0,\dots,\bar{v}_4`$ are $`5`$ explicit $`S_3`$-orbits of $`18`$ deterministic local vertices. Coarsening Eve's classical label proves exact zero two-way intrinsic information $`I(A_x : B_y \downarrow E) = 0`$, hence $`K_{\mathrm{DI}}^{\leftrightarrow}(P_{\mathrm{VB14}};\, x, y) = 0`$ for all $`(x,y) \in \{0,1,2\} \times \{0,1\}`$ ($`15.0\times`$ safety factor on $`y=1`$, $`18.8\times`$ on $`y=0`$, and up to $`73.0\times`$ at optimized $`q = 1/500`$).
 
 ### Theorem 4 — Zero-Key Z-Channel Theorem & Local-Filter Rank Barrier
 For **any** bipartite PPT state $`\rho_{AB}`$ in **any** dimension $`d \in [2,\infty]`$ and **any** general binary POVMs $`\{M_0,M_1\}`$, $`\{N_0,N_1\}`$, if a single off-diagonal error probability vanishes ($`p_{01}=0`$ or $`p_{10}=0`$), then block positivity of $`\rho_{AB}^{T_B} \succeq 0`$ forces:
