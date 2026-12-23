@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black,
+  pdftitle={Exact Algebraic Certificates for the Peres and Revised Peres Conjectures},
+  pdfauthor={BrightBurrow Labs}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\DI}{\mathrm{DI}}
+\newcommand{\ccq}{\mathrm{ccq}}
+\newcommand{\Q}{\mathcal{Q}}
+\newcommand{\Loc}{\mathcal{L}}
+\newcommand{\Las}{\mathrm{Las}}
+\newcommand{\CUT}{\mathrm{CUT}}
+\newcommand{\IVB}{I_{\mathrm{VB}}}
+
+\title{\textbf{Exact Algebraic Certificates for the Peres and Revised Peres Conjectures:\\
+Zero-Axiom Dimension-Independent Bounds Across $(3,2;3,2)$, Non-CHSH\\
+XOR Games, and the V\'ertesi--Brunner Scenario}}
+
+\author{BrightBurrow Labs\\
+\texttt{support@brightburrow.org} \quad\textbar\quad \url{https://brightburrowlabs.com}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Revised Peres Conjecture of Arnon-Friedman and Leditzky asks whether any bipartite quantum state with positive partial transpose (PPT) can ever certify a strictly positive device-independent secret-key rate against general quantum adversaries with memory, even in Bell scenarios where PPT states violate Bell inequalities and certify device-independent randomness. We establish four exact, dimension-independent results toward this open problem (QIQCOP \texttt{op\_ff65ae017a01688a}), certified in exact cleared-denominator integer arithmetic and verified end-to-end inside the standalone Lean~4 (\texttt{v4.33.1}) kernel with zero external libraries, zero custom axioms, and zero \texttt{native\_decide}:
+\begin{enumerate}
+  \item \textbf{Entire $(3,2;3,2)$ scenario (Theorem~\ref{thm:i3322}):} We construct an exact dyadic integer $40\times 40$ strictly positive definite sum-of-squares (SOS) certificate over denominator $2^{19}=524{,}288$ proving $I_{3322}(\rho_{\PPT})\le 0$ across all dimensions $d\in[2,\infty]$ (including commuting-operator PPT states) with zero residual across all $1{,}108$ non-commutative monomials. Combined with the complete facet characterization of $\Loc_{(3,2;3,2)}$, every $(3,2;3,2)$ PPT behavior is local and has strictly zero device-independent secret-key capacity under all one-way and two-way protocols.
+  \item \textbf{Universal PPT--Lasserre-2 equivalence for all binary-outcome Bell scenarios (Theorem~\ref{thm:las2}):} For every $m,n\ge 2$ and every linear Bell functional $I$ on $(m,2;n,2)$ (with or without marginals), partial-transpose commutator averaging proves exact equality between the first bipartite PPT-NPA relaxation and classical bipartite Lasserre-2 (see~\eqref{eq:las2-eq}). This strictly surpasses all CHSH-sum bounds: we give an exact $18\times 18$ dyadic integer SOS proof over $2^{15}$ that Avis--Imai--Ito--Sasaki's non-CHSH $5\times 5$ XOR facet satisfies $M_{A_5}(\rho_{\PPT})\le 11$ for all $d\in[2,\infty]$, together with an explicit half-integer CHSH-polytope witness achieving $23/2=11.5>11$ across all $800$ CHSH inequalities.
+  \item \textbf{Dimension-independent bounds and exact two-way zero key in the V\'ertesi--Brunner $(3,2;2,[3,2])$ scenario (Theorem~\ref{thm:vb14}):} In the exact scenario where V\'ertesi and Brunner disproved the original Peres conjecture and certified DI randomness, we construct exact integer $80\times 80$, $41\times 41$, and $53\times 53$ Moroder PPT-NPA SOS certificates proving universally across all $d\in[2,\infty]$ that $\IVB(\rho_{\PPT})\le \frac{1}{800}$ (over $202\times$ below the quantum maximum $0.2532$), $p(0,1|x,1)\ge 20\,\IVB$, and $p(1,1|x,1)\ge 100\,\IVB$. Combining these with a closed-form two-qubit tilted-state hyperbola attack $(x-v)(y-v)=2v^2$ and an exact binary erasure degradation theorem proves $K_{\DI}^{A\to B}=K_{\DI}^{B\to A}=0$ under arbitrary one-way preprocessing across all dimensions whenever $p_{00}\ge \frac{6}{5}\IVB$. Moreover, on V\'ertesi and Brunner's $3\times 3$ bound-entangled behavior $P_{\mathrm{VB14}}$ itself, we prove in exact algebraic arithmetic over $\mathbb{Q}(\sqrt{42},\sqrt{131})$ that stripping off its fourth eigencomponent $\frac{27}{6884}|\psi_4\rangle\langle\psi_4|$ leaves an exact $5$-orbit ($18$-vertex) local hidden-variable model, certifying exact zero two-way intrinsic information $I(A_x:B_y\downarrow E)=0$---and hence $K_{\DI}^{\leftrightarrow}(P_{\mathrm{VB14}};x,y)=0$ under \emph{all} full-statistics two-way protocols---across all six key pairs $(x,y)\in\{0,1,2\}\times\{0,1\}$ with $15.0\times$--$18.8\times$ safety margins (and $58.4\times$--$98.2\times$ under optimized convex-combination attacks).
+  \item \textbf{Universal structural obstructions for general PPT DIQKD (Theorem~\ref{thm:struct}):} We prove a general \emph{Zero-Key Z-Channel Theorem} valid for \emph{any} PPT state in \emph{any} dimension $d\in[2,\infty]$ and \emph{any} general binary POVMs $\{M_a\},\{N_b\}$: whenever a single off-diagonal error probability vanishes ($p_{01}=0$ or $p_{10}=0$), the key-coherence block $(\sqrt{M_0}\otimes\sqrt{N_0})\rho_{AB}(\sqrt{M_1}\otimes\sqrt{N_1})=0$ identically, Eve's conditional states $\rho_{E|00},\rho_{E|11}$ are strictly orthogonal, and a single binary projection $\tilde E$ achieves $I(A:B|\tilde E)=0$, proving $K_{\ccq}^{\leftrightarrow}=K_{\DI}^{\leftrightarrow}=0$ even device-dependently. This rules out zero-error exposed-boundary DIQKD mechanisms for all PPT states in all dimensions, and complements a Local-Filter Rank Barrier for sifted PPT protocols.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+In 1999, Peres conjectured that bound entangled quantum states---in particular, bipartite states $\rho_{AB}$ with positive partial transpose ($\rho_{AB}^{T_B}\succeq 0$, or PPT)---can never violate any Bell inequality~\cite{Peres1999}. After fifteen years of investigation, V\'ertesi and Brunner disproved the Peres conjecture by exhibiting an explicit $3\times 3$ PPT bound entangled state violating a Bell inequality $\IVB\le 0$ in the $(3,2;2,[3,2])$ scenario by $\IVB\approx 2.631\times 10^{-4}$~\cite{VertesiBrunner2014}, subsequently extended to higher dimensions~\cite{YuOh2015,PalVertesi2017} and shown to certify device-independent (DI) randomness.
+
+Because Horodecki \emph{et al.} proved that PPT bound entangled states can nevertheless distill secret key in \emph{device-dependent} quantum key distribution via private bits~\cite{HHHO2005,HHHO2009}, a deeper cryptographic question remained open. Arnon-Friedman and Leditzky~\cite{ArnonFriedmanLeditzky2021} formulated the \emph{Revised Peres Conjecture}:
+\begin{quote}
+\emph{Does there exist any bipartite PPT quantum state $\rho_{AB}$ and local measurements generating a behavior $P(a,b|x,y)$ that certifies a strictly positive device-independent secret-key rate $K_{\DI}(P)>0$ against general quantum adversaries with memory?}
+\end{quote}
+As initial evidence, Arnon-Friedman and Leditzky verified that the single $3\times 3$ state and fixed measurement setting of V\'ertesi and Brunner cannot produce key under standard one-way Devetak--Winter protocols~\cite{ArnonFriedmanLeditzky2021}, while explicitly leaving open (i) whether two-way interactive protocols (such as advantage distillation~\cite{TanLimRenner2020}) or full-statistics protocols can extract DI key from V\'ertesi and Brunner's behavior, and (ii) whether arbitrary higher-dimensional PPT states in the same or other Bell scenarios can surpass these limitations. Meanwhile, Christandl, Ferrara, and Horodecki~\cite{CFH2021} showed $K_{\DI}(\rho)\le\min\{K_D(\rho), K_D(\rho^{T_B})\}$, and Wooltorton, Brown, and Colbeck~\cite{WBC2024} showed that general (NPT) quantum states can achieve positive DIQKD key rates with arbitrarily small Bell nonlocality by operating on exposed quantum boundaries at zero key error ($\varepsilon=0$).
+
+On the Bell-inequality side, Moroder \emph{et al.}~\cite{Moroder2013} introduced the PPT-NPA semidefinite hierarchy ($\Gamma\succeq 0$, $\Gamma^{T_B}\succeq 0$), reporting floating-point evidence up to $10^{-7}$ that $I_{3322}\le 0$ for all PPT states at a $102\times 102$ relaxation level. However, floating-point SDP optima near zero on degenerate boundary facets cannot constitute rigorous proofs without exact rational dual projection and verified positive-definiteness certificates.
+
+\paragraph{Summary of Contributions.}
+In this work we combine exact nullspace-reduced semidefinite duality, non-commutative partial-transpose commutator averaging, explicit quantum convex-combination attacks~\cite{Farkas2021,Lukanowski2023}, and block partial-transpose operator inequalities to establish four rigorous, dimension-independent theorems addressing both the original and revised Peres conjectures, all machine-checked in standalone Lean~4 (\texttt{v4.33.1}, zero Mathlib, zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}). Figure~\ref{fig:landscape} summarizes the certified bounds across the canonical Bell hierarchy.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_hierarchy_landscape.pdf}
+  \caption{\textbf{Certified PPT upper bounds across canonical Bell scenarios.} (a)~Comparison of quantum maxima $\mathcal{Q}$, CHSH-sum / level $1{+}AB$ bounds, and our exact Lean~4 PPT-NPA certificates on CHSH, $I_{3322}$, Avis--Imai--Ito--Sasaki's non-CHSH $5\times 5$ XOR facet $M_{A_5}$ (where CHSH sums fail at $11.5>11$), Paley$_7$ (matching classical Lasserre-2 to $7$ digits), and $\IVB$. (b)~Logarithmic zoom on the V\'ertesi--Brunner $(3,2;2,[3,2])$ scenario showing our universal Lean~4 ceiling $\IVB\le 1/800$ across all dimensions $d\in[2,\infty]$ ($202\times$ below $\mathcal{Q}$ and within $4.75\times$ of $d=3$).}
+  \label{fig:landscape}
+\end{figure}
+
+\section{Preliminaries and Exact SOS Certification Methodology}
+A bipartite quantum behavior $P(a,b|x,y)=\Tr[\rho_{AB}(M_{a|x}\otimes N_{b|y})]$ admits a \emph{PPT realization} (in finite dimension or the infinite-dimensional commuting-operator model) if $\rho_{AB}\succeq 0$ and $\rho_{AB}^{T_B}\succeq 0$. By Naimark dilation on an enlarged local space (preserving PPT via $\rho_{AB}\otimes |0\rangle\langle 0|_{A'}\otimes |0\rangle\langle 0|_{B'}$), we may assume without loss of generality that $\{M_{a|x}\}_a$ and $\{N_{b|y}\}_b$ are projective measurements ($M_{a|x}^2=M_{a|x}$, $M_{a|x}M_{a'|x}=0$ for $a\neq a'$, and similarly for $N_{b|y}$). Replacing $\rho_{AB}$ by $\frac{1}{2}(\rho_{AB}+\rho_{AB}^*)$ leaves all real linear Bell functionals invariant and ensures that for any finite operator basis $\mathcal{S}=\mathcal{S}_A\times\mathcal{S}_B=\{u_A\otimes u_B\}$, the real symmetric moment matrices
+\begin{equation}
+  \Gamma_{ij} = \mathrm{Re}\,\Tr\!\big[\rho_{AB}(u_{A,i}^\dagger u_{A,j}\otimes u_{B,i}^\dagger u_{B,j})\big], \qquad
+  \Gamma^{T_B}_{ij} = \mathrm{Re}\,\Tr\!\big[\rho_{AB}(u_{A,i}^\dagger u_{A,j}\otimes u_{B,j} u_{B,i}^\dagger)\big]
+\end{equation}
+are both positive semidefinite ($\Gamma\succeq 0$, $\Gamma^{T_B}\succeq 0$)~\cite{Moroder2013}.
+
+\paragraph{Bob-Reversal Symmetry and Exact Rational Dual Projection.}
+Whenever a target Bell functional $B$ is invariant under Bob's word reversal $w_B\mapsto w_B^{\mathrm{rev}}$ (in particular, any linear Bell inequality of degree $\le 1$ in Bob's operators), the involution permutation $P_{\mathrm{rev}}$ sending $(u_A, u_B)\mapsto (u_A, u_B^{\mathrm{rev}})$ maps a dual certificate $(Z_\Gamma, Z_{\Gamma^{T_B}})$ to $(P_{\mathrm{rev}} Z_{\Gamma^{T_B}} P_{\mathrm{rev}}^T, P_{\mathrm{rev}} Z_\Gamma P_{\mathrm{rev}}^T)$. Averaging yields a single symmetric PSD matrix $Z\succeq 0$ satisfying
+\begin{equation}\label{eq:sos-master}
+  D \cdot B(y) \;=\; \Tr\big(Z\,\Gamma(y)\big) + \Tr\big((P_{\mathrm{rev}} Z P_{\mathrm{rev}}^T)\,\Gamma^{T_B}(y)\big) \;\ge\; 0
+\end{equation}
+identically across all canonical monomials $y_m$. On boundary facets (such as $I_{3322}\le 0$ or homogeneous error bounds), $Z$ has a large kernel spanned by classical zero-face vertices. By extracting an exact primitive integer column-space basis $R\in\mathbb{Z}^{r\times n}$ via pivoted QR reduction and solving a strictly interior reduced $r\times r$ SDP for $Z = R^T M R$ with $\lambda_{\min}(M)>0$, we project onto the exact integer linear monomial equations via exact sparse rational Gaussian elimination (\texttt{fractions.Fraction}) and dyadic rounding. Finally, to prove $M_{\mathrm{int}}\succ 0$ inside the Lean~4 kernel without floating-point arithmetic or \texttt{native\_decide}, we compute an integer lower-triangular Cholesky factor $L_{\mathrm{int}}$ of $M_{\mathrm{int}}-\frac{1}{2}\lambda_{\min} I$ scaled by $S=2^p$ such that
+\begin{equation}\label{eq:cholesky-dd}
+  S^2 M_{\mathrm{int}} \;=\; L_{\mathrm{int}} L_{\mathrm{int}}^T + R_{\mathrm{DD}}, \qquad
+  (R_{\mathrm{DD}})_{ii} > \sum_{j\neq i} |(R_{\mathrm{DD}})_{ij}| \quad \forall i\in\{0,\dots,r-1\}.
+\end{equation}
+In \texttt{CoreAlgebra.lean} and \texttt{CertCheckers.lean}, we prove symbolically (zero axioms) that~\eqref{eq:cholesky-dd} implies $v^T M_{\mathrm{int}} v \ge 0$ for every integer (hence real) vector $v$, and $\Tr((R^T M_{\mathrm{int}} R)\Gamma)\ge 0$ for every PSD Gram matrix $\Gamma$.
+
+\section{Theorem 1: Exact Peres and Revised Peres Conjectures for \texorpdfstring{$(3,2;3,2)$}{(3,2;3,2)}}
+In the $(3,2;3,2)$ Bell scenario (three dichotomic measurements per party), Collins and Gisin~\cite{CollinsGisin2004} and \'Sliwa~\cite{Sliwa2003} proved that the local polytope $\Loc_{(3,2;3,2)}$ has only two nontrivial Bell facet classes: CHSH and $I_{3322}$, where in Collins--Gisin coordinates ($p(a=0|x)=m_A(x)$, $p(b=0|y)=m_B(y)$, $p(0,0|x,y)=p_{xy}$):
+\begin{equation}
+  I_{3322} \;=\; -2 m_A(0) - m_A(1) - m_B(0) + p_{00}+p_{01}+p_{02}+p_{10}+p_{11}-p_{12}+p_{20}-p_{21} \;\le\; 0.
+\end{equation}
+
+\begin{theorem}[Peres and Revised Peres Conjectures for $(3,2;3,2)$]\label{thm:i3322}
+For every bipartite PPT quantum state $\rho_{AB}$ in every dimension $d\in[2,\infty]$ (including infinite-dimensional commuting-operator PPT states) and every triple of binary POVMs on Alice and Bob:
+\begin{enumerate}
+  \item $I_{3322}(\rho_{AB}) \le 0$ and $\mathrm{CHSH}(\rho_{AB}) \le 2$.
+  \item Every $(3,2;3,2)$ PPT behavior $P$ belongs to the local polytope $\Loc_{(3,2;3,2)}$.
+  \item Every $(3,2;3,2)$ PPT behavior has strictly zero device-independent secret-key capacity under all one-way and two-way protocols with arbitrary quantum memory: $K_{\DI}^{\leftrightarrow}(P)=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We take the local-level-2 basis $\mathcal{S}_A\times\mathcal{S}_B$ of size $10\times 10=100$, where $\mathcal{S}_A = \{\mathbb{I}, A_x, A_x A_{x'} (x\neq x')\}$ and identically for $\mathcal{S}_B$, generating $1{,}108$ canonical non-commutative monomials. The $60$-dimensional nullspace induced by the $20$ classical saturating vertices and separable zero faces of $I_{3322}=0$ leaves a $40$-dimensional column space spanned by an exact integer matrix $R\in\{-2,-1,0,1\}^{40\times 100}$. Over the dyadic denominator $D = 2^{19} = 524{,}288$, our Lean module \texttt{Cert1\_I3322.lean} provides an explicit symmetric matrix $M_{\mathrm{int}}\in\mathbb{Z}^{40\times 40}$ ($\lambda_{\min}(M_{\mathrm{int}}/2^{19}) = +0.009738$) and lower-triangular Cholesky witness $L_{\mathrm{int}}$ at scale $S=2^4=16$ with minimum Gershgorin diagonal-dominance margin $+538{,}216 > 0$. Lean~4's kernel directly verifies~\eqref{eq:cholesky-dd} and reduces every product via \texttt{reducePartyWord} to certify~\eqref{eq:sos-master} identically across all $1{,}108$ monomials ($0/1{,}108$ residuals). For CHSH, the closed-form two-square identity
+\[
+  4\big(2 - a_0 b_0 - a_0 b_1 - a_1 b_0 + a_1 b_1\big)
+  \;=\; (a_0 b_0 + a_0 b_1 - 1 - b_0 b_1)^2 + (a_1 b_0 - a_1 b_1 - 1 + b_0 b_1)^2
+\]
+combines with Theorem~\ref{thm:las2} below to certify $\mathrm{CHSH}(\rho_{\PPT})\le 2$. By the complete facet theorem for $\Loc_{(3,2;3,2)}$~\cite{CollinsGisin2004,Sliwa2003}, every $(3,2;3,2)$ PPT behavior is local, so Eve holds the local hidden variable and $K_{\DI}^{\leftrightarrow}(P)=0$.
+\end{proof}
+
+\section{Theorem 2: Universal PPT--Lasserre-2 Equivalence for All Binary-Outcome Scenarios}
+A major obstacle to proving the Peres conjecture in larger binary-outcome scenarios $(m,2;n,2)$ has been that previous dimension-independent bounds relied on decomposing a Bell inequality into a nonnegative combination of $2\times 2$ CHSH inequalities. We prove that the very first bipartite level of the PPT-NPA hierarchy is universally identical to the classical bipartite Lasserre level-2 relaxation of $\Loc_{(m,2;n,2)}$, strictly surpassing all CHSH-sum bounds.
+
+\begin{theorem}[Universal Equivalence of $\PPT\text{-}\mathrm{NPA}(1{+}A{+}B{+}AB)$ and Classical Bipartite Lasserre-2]\label{thm:las2}
+Let $m,n\ge 2$ and let $I(P) = c_0 + \sum_x \alpha_x \langle A_x\rangle + \sum_y \beta_y \langle B_y\rangle + \sum_{x,y} C_{xy}\langle A_x B_y\rangle$ be any linear Bell functional on the $(m,2;n,2)$ scenario (in $\pm 1$-observable notation, $A_x^2=B_y^2=\mathbb{I}$). Then
+\begin{equation}\label{eq:las2-eq}
+  \sup_{\rho\in\PPT} I(\rho) \;\le\; \mathrm{SDP}_{\PPT\text{-}\mathrm{NPA}(1+A+B+AB)}(I) \;=\; \Las_2^{\mathrm{bip}}\!\big(\Loc_{(m,2;n,2)};\, I\big),
+\end{equation}
+where $\Las_2^{\mathrm{bip}}$ denotes the classical Boolean Lasserre moment relaxation on the multilinear basis $\{1, a_x, b_y, a_x b_y\}$ over $a_x, b_y\in\{\pm 1\}$. For correlation (XOR) games ($\alpha_x=\beta_y=0$), the relaxation decouples into the even block $\{1, a_x b_y\}$ of size $1+mn$, matching $\Las_2(\CUT_{m,n}; C)$ identically.
+\end{theorem}
+
+\begin{proof}
+Let $\Gamma\succeq 0$ and $\Gamma^{T_B}\succeq 0$ be the $(1+m+n+mn)$-dimensional moment matrices on $\{I, A_x, B_y, A_x B_y\}$ of any PPT state $\rho_{AB}$. Write $A_x A_{x'} = S^A_{xx'} + C^A_{xx'}$ and $B_y B_{y'} = S^B_{yy'} + C^B_{yy'}$, where $S^A_{xx'}=\frac{1}{2}\{A_x,A_{x'}\}$ is Hermitian and symmetric in $(x,x')$, and $C^A_{xx'}=\frac{1}{2}[A_x,A_{x'}]$ is anti-Hermitian (and identically for $B$). Under partial transpose on Bob, $(B_y B_{y'})^T = B_{y'}^T B_y^T$ preserves $S^B_{yy'}$ while reversing the sign of $C^B_{yy'}$. Taking real parts and averaging yields $Z := \frac{1}{2}\mathrm{Re}(\Gamma + \Gamma^{T_B}) \succeq 0$ with
+\[
+  Z_{(x,y),(x',y')} \;=\; \frac{1}{2}\Big[\big(\langle S^A_{xx'} S^B_{yy'}\rangle + \langle C^A_{xx'} C^B_{yy'}\rangle\big) + \big(\langle S^A_{xx'} S^B_{yy'}\rangle - \langle C^A_{xx'} C^B_{yy'}\rangle\big)\Big] \;=\; \langle S^A_{xx'} \otimes S^B_{yy'}\rangle.
+\]
+All cross-blocks behave identically: $Z_{(x,y), x'} = \langle S^A_{xx'} B_y\rangle$, $Z_{(x,y), y'} = \langle A_x S^B_{yy'}\rangle$, and $Z_{(x,y),(x,y)} = 1$. Every entry of $Z$ therefore depends only on the symmetric difference of the index sets $(x\triangle x', y\triangle y')$, so $Z$ is feasible for $\Las_2^{\mathrm{bip}}(\Loc_{(m,2;n,2)})$. Conversely, every feasible $\Las_2^{\mathrm{bip}}$ matrix $Z\succeq 0$ is immediately feasible for $\PPT\text{-}\mathrm{NPA}(1{+}A{+}B{+}AB)$ by setting $\Gamma = \Gamma^{T_B} = Z$.
+\end{proof}
+
+\begin{corollary}[Non-CHSH $5\times 5$ XOR Facet $M_{A_5}$ Strictly Beyond All CHSH Sums]\label{cor:ma5}
+Consider Avis--Imai--Ito--Sasaki's non-CHSH $5\times 5$ correlation facet~\cite{Avis2005}:
+\[
+  M_{A_5} \;=\; \begin{pmatrix}
+    2 & 1 & 1 & 1 & 0 \\
+    1 & 1 & 1 & -1 & 1 \\
+    1 & 1 & -1 & 1 & -1 \\
+    1 & -1 & 1 & -1 & -1 \\
+    0 & 1 & -1 & -1 & 0
+  \end{pmatrix}, \qquad L(M_{A_5}) = 11, \qquad Q(M_{A_5}) \approx 13.135.
+\]
+\begin{enumerate}
+  \item \textbf{Failure of all CHSH-sum bounds:} The explicit half-integer matrix $E\in\{\pm\frac{1}{2}\}^{5\times 5}$ with $2E = \bigl(\begin{smallmatrix}1&1&1&1&-1\\1&1&1&-1&1\\1&1&-1&1&-1\\1&-1&1&-1&-1\\-1&1&-1&-1&-1\end{smallmatrix}\bigr)$ satisfies all $800$ two-by-two CHSH inequalities $|E_{xy}+E_{xy'}+E_{x'y}-E_{x'y'}|\le 2$ and $|E_{xy}|\le 1$, yet achieves $\langle M_{A_5}, E\rangle = \frac{23}{2} = 11.5 > 11$.
+  \item \textbf{Exact Peres and Revised Peres bound for all dimensions:} Every PPT state in every dimension $d\in[2,\infty]$ satisfies $\langle M_{A_5}, E(\rho_{\PPT})\rangle \le 11$, certified in \texttt{Cert2\_MA5\_XOR.lean} by an exact $18\times 18$ strictly PD integer SOS matrix over $2^{15}=32{,}768$ ($S=2^6$, DD margin $+13{,}900$, $0/146$ monomial residuals).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Sharpness of Level $1{+}AB$]
+Theorem~\ref{thm:las2} is exact even where Lasserre-2 is loose: on the $7\times 7$ Paley XOR game ($L=17$, $Q\approx 19.80$), both $\PPT\text{-}\mathrm{NPA}(1{+}AB)$ and $\Las_2(\CUT_{7,7})$ equal $18.960750$ to $7$ digits; on $I_{3322}$, both $\PPT\text{-}\mathrm{NPA}(1{+}A{+}B{+}AB)$ and $\Las_2^{\mathrm{bip}}$ equal $\frac{1}{8}=0.125$, explaining geometrically why $I_{3322}$ requires full local-level-2 (Theorem~\ref{thm:i3322}).
+\end{remark}
+
+\section{Theorem 3: Dimension-Independent Revised Peres Bounds and Exact Two-Way Zero Key in the V\'ertesi--Brunner Scenario}
+We now turn to the $(3,2;2,[3,2])$ scenario (Alice has three binary inputs $x\in\{0,1,2\}$; Bob has one ternary input $y=0$ and one binary input $y=1$), where V\'ertesi and Brunner disproved the original Peres conjecture~\cite{VertesiBrunner2014}. Direct orbit enumeration confirms that the $48$-vertex local polytope $\Loc_{(3,2;2,[3,2])}$ has $198$ facets in $4$ symmetry orbits: $30$ positivity facets, $72$ CHSH facets (all $\le 0$ on PPT states), and $96$ symmetry copies of
+\begin{equation}
+  \IVB \;=\; \sum_{x=0}^{2} \Big(p(0,0|x,1) - p(0,\pi(x)|x,0)\Big) - 2\,p_B(0|1) \;\le\; 0, \qquad \pi=(1,0,2).
+\end{equation}
+Notice that $\IVB$ is invariant under the $S_3$ group jointly permuting $x\in\{0,1,2\}$ and Bob's $y=0$ outcomes via $\pi$, making all three binary key pairs $(x,y=1)$ equivalent and all three ternary key pairs $(x,y=0)$ equivalent. Moreover, $p(0,0|x,1)\ge \IVB$ holds identically for every no-signaling behavior, and a three-line Cauchy--Schwarz argument shows that setting all six negative-weight/excluded entries $p(1,0|x,1)$ and $p(0,\pi(x)|x,0)$ to zero forces $\IVB=0$ for \emph{every} quantum state (PPT or NPT).
+
+\begin{theorem}[Universal PPT Bounds and Two-Way Zero Key in {$(3,2;2,[3,2])$}]\label{thm:vb14}
+Let $P$ be any behavior in $(3,2;2,[3,2])$ realized by any bipartite PPT state $\rho_{AB}$ in any dimension $d\in[2,\infty]$, let $v := \IVB(P)$, and for any $x\in\{0,1,2\}$ let $(p_{00},p_{01},p_{10},p_{11})$ denote the $2\times 2$ key table on $(x,y=1)$.
+\begin{enumerate}
+  \item \textbf{Universal PPT ceiling (Cert~3A):} $v \le \frac{1}{800} = 1.25\times 10^{-3}$ (sharp $80\times 80$ SDP value: $1.242805\times 10^{-3}$, over $202\times$ below the quantum maximum $0.253196$), certified in \texttt{Cert3A\_VB14\_Ceiling.lean} by a full-rank $80\times 80$ strictly PD integer matrix over $2^{15}$ ($S=2^{15}$, DD margin $+10{,}564{,}403$, $0/546$ monomial residuals).
+  \item \textbf{Universal key-table inequalities (Certs~3B \& 3C):} For every $x\in\{0,1,2\}$,
+  \begin{equation}
+    p_{01} \;\ge\; 20\,v \quad (\text{hence } \varepsilon_{x,1}=p_{01}+p_{10}\ge 20\,v) \qquad \text{and} \qquad p_{11} \;\ge\; 100\,v,
+  \end{equation}
+  certified in \texttt{Cert3BC\_VB14\_KeyBounds.lean} by exact $41\times 41$ (denom $2^{17}$, DD margin $+884{,}574$) and $53\times 53$ (denom $3\cdot 2^{20}$, DD margin $+59{,}169$) integer SOS matrices ($0/546$ residuals each).
+  \item \textbf{Dimension-independent impossibility of one-way DIQKD:} For every PPT state in every dimension $d\in[2,\infty]$ with $p_{00}\ge \frac{6}{5}v$, every $(I_{\mathrm{VB}}, P_{x,1})$ one-way DIQKD protocol---in either direction $A\to B$ or $B\to A$, with arbitrary noisy preprocessing $V-U-A$---has strictly zero secret-key capacity:
+  \[
+    K_{\DI}^{A\to B}(\IVB, P_{x,1}) \;=\; K_{\DI}^{B\to A}(\IVB, P_{x,1}) \;=\; 0.
+  \]
+  Furthermore, whenever $p_{00}\ge (1+\sqrt{2})v$ and $p_{01}p_{10}\ge (3+2\sqrt{2})v^2$, the exact two-way capacity vanishes: $K_{\DI}^{\leftrightarrow}(\IVB, P_{x,1})=0$.
+  \item \textbf{Exact full-statistics two-way zero key on V\'ertesi--Brunner's $3\times 3$ state (Cert~3D):} For the $3\times 3$ bound entangled state $\rho_{\mathrm{VB14}}=\sum_{i=1}^4 \lambda_i|\psi_i\rangle\langle\psi_i|$ and measurements of~\cite{VertesiBrunner2014}, the behavior admits the exact algebraic convex decomposition over $\mathbb{Q}(\sqrt{42},\sqrt{131})$:
+  \begin{equation}\label{eq:vb14-exact-decomp}
+    P_{\mathrm{VB14}} \;=\; \frac{27}{6884}\, P(|\psi_4\rangle) \;+\; \sum_{k=0}^{4} \lambda_k^{\mathrm{loc}}\, \bar{v}_k,
+  \end{equation}
+  where $|\psi_4\rangle=\frac{1}{\sqrt{3}}(-|01\rangle+|10\rangle+|22\rangle)$ is the fourth eigenstate of $\rho_{\mathrm{VB14}}$ itself ($\IVB(|\psi_4\rangle)=\frac{4\sqrt{42}-16}{75}\approx 0.1323$), and $\bar{v}_0,\dots,\bar{v}_4$ are $5$ explicit $S_3$-orbits comprising $18$ deterministic local vertices with strictly positive weights $\lambda_k^{\mathrm{loc}}>0$ matching all $30$ probabilities identically. Under this full-statistics convex-combination attack, Eve's classical coarsening achieves exact zero two-way intrinsic information $I(A_x:B_y\downarrow E)=0$---and therefore
+  \[
+    K_{\DI}^{\leftrightarrow}(P_{\mathrm{VB14}};\, x, y) \;=\; 0 \qquad \forall (x,y)\in\{0,1,2\}\times\{0,1\},
+  \]
+  covering \emph{all} six key pairs (both binary $y=1$ with $15.0\times$ margin and ternary $y=0$ with $18.8\times$ margin) under \emph{arbitrary} full-statistics two-way interactive protocols and arbitrary quantum memory.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Parts~(1) and~(2) are established by the ceiling (\texttt{Cert3A\_VB14\_Ceiling.lean}) and key-table (\texttt{Cert3BC\_VB14\_KeyBounds.lean}) Lean~4 certificates. For Part~(3), consider the explicit two-qubit pure-state family $|\psi_\delta\rangle=\sqrt{\delta}|00\rangle+\sqrt{1-\delta}|11\rangle$ ($\delta\in(0,\frac{1}{2}]$) measured with $A_0=B_1=|0\rangle\langle 0|$, $B_{0|0}=|+\rangle\langle +|$, $B_{1|0}=0$, and tilted CHSH projectors $A_1,A_2$ at angle $\phi=\arctan(2\sqrt{\delta(1-\delta)})$. This family achieves $\IVB(P_{\Q}^\delta)=\frac{1}{2}(\sqrt{1+4\delta(1-\delta)}-1)$ and $P_{\Q}^\delta|_{x=0,y=1}=\mathrm{diag}(\delta,1-\delta)$. Setting $q_0=q\delta$ and $q_1=q(1-\delta)$, matching $\IVB=v$ is algebraically equivalent (verified in \texttt{CoreAlgebra.lean}) to the exact hyperbola
+\begin{equation}\label{eq:hyperbola}
+  (q_0 - v)(q_1 - v) \;=\; 2 v^2.
+\end{equation}
+Since all four deterministic outcomes $(a_0,b_1)\in\{0,1\}^2$ occur on local vertices of $\Loc_{(3,2;2,[3,2])}$ with $\IVB=0$, Eve implements $P_{\mathrm{Eve}} = q P_{\Q}^\delta + (1-q) P_{\Loc}$ whenever $q_0\le p_{00}$ and $q_1\le p_{11}$. Choosing $q_0=\min(p_{00}, 3v)\in[\frac{6}{5}v, 3v]$ gives $q_1 = v + \frac{2v^2}{q_0-v}\le 11v < 20v\le p_{01} < 100v\le p_{11}$. By Lemma~\ref{lem:cc} below, $\frac{p_{01}}{q_0}\ge\frac{20}{3}>1$ degrades $A\to E$ to $A\to B$, while $\frac{p_{01}}{q_1}\ge\frac{20}{11}>1$ degrades $B\to E$ to $B\to A$; by the Csisz\'ar--K\"orner theorem~\cite{CsiszarKorner1978}, both one-way capacities vanish identically (formalized in \texttt{Cert3BC\_VB14\_KeyBounds.universal\_oneway\_both\_directions\_degraded}). For Part (4), \texttt{Cert3D\_VB14\_FullTwoWay.lean} verifies~\eqref{eq:vb14-exact-decomp} exactly in $\mathbb{Z}[\sqrt{42},\sqrt{131}]$, certifies $\lambda_k^{\mathrm{loc}}>0$ (including an exact squaring proof $115{,}904^2 > 131\cdot 10{,}080^2$ for the smallest weight $\lambda_2^{\mathrm{loc}}\approx 1.14\times 10^{-7}$), and checks Lemma~\ref{lem:cc}(2)--(3) on both $y=1$ (pure rational arithmetic, $15.0\times$ margin) and $y=0$ (explicit row ratio $r=100$, $18.8\times$ margin). Figure~\ref{fig:vb14} illustrates both the universal phase diagram and the two-way safety factors.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_vb14_hyperbola_phase.pdf}
+  \caption{\textbf{Universal one-way no-DIQKD phase diagram and exact two-way margins in $(3,2;2,[3,2])$.} (a)~Our Lean~4 bound $p_{01}\ge 20v$ (red line) forbids the lower region for all PPT states in all dimensions $d\in[2,\infty]$; above it, the explicit two-qubit hyperbola attack (dashed blue curve) certifies $K_{\DI}^{A\to B}=K_{\DI}^{B\to A}=0$ across the shaded blue region. (b)~Two-way zero-intrinsic-information safety factors ($>1\times$ proves $I(A_x:B_y\downarrow E)=0$) on V\'ertesi and Brunner's $3\times 3$ state under our hyperbola and full-statistics $|\psi_4\rangle$ attacks.}
+  \label{fig:vb14}
+\end{figure}
+
+\section{Theorem 4: Exact Structural Obstructions for General PPT DIQKD}
+Beyond specific Bell scenarios, we establish three dimension-independent structural obstructions governing all PPT states and all convex-combination attacks.
+
+\begin{theorem}[Zero-Key Z-Channel Theorem for All PPT States and General POVMs]\label{thm:struct}
+Let $\rho_{AB}$ be any bipartite PPT state ($\rho_{AB}\succeq 0$, $\rho_{AB}^{T_B}\succeq 0$) in any dimension $d\in[2,\infty]$, and let $\{M_0,M_1\}$, $\{N_0,N_1\}$ be any general binary POVMs on Alice and Bob with outcome table $p_{ab}=\Tr[\rho_{AB}(M_a\otimes N_b)]$. If at least one off-diagonal error probability vanishes ($p_{01}=0$ or $p_{10}=0$), then:
+\begin{enumerate}
+  \item The key-coherence operator vanishes identically: $(\sqrt{M_0}\otimes\sqrt{N_0})\,\rho_{AB}\,(\sqrt{M_1}\otimes\sqrt{N_1}) = 0$.
+  \item For every purification $|\Psi\rangle_{ABE}$ of $\rho_{AB}$, Eve's unnormalized conditional states $\tilde\rho_{E|00}$ and $\tilde\rho_{E|11}$ are strictly orthogonal: $\Tr_E(\tilde\rho_{E|00}\tilde\rho_{E|11}) = 0$.
+  \item Measuring the binary projection $\Pi_0=\mathrm{supp}(\tilde\rho_{E|00})$, $\Pi_1=\mathbb{I}_E-\Pi_0$ on $E$ yields a classical bit $\tilde E\in\{0,1\}$ forming an exact Markov chain $A-\tilde E-B$, so $I(A:B\downarrow E)_{\rho_{ABE}} \le I(A:B|\tilde E) = 0$.
+  \item Consequently, even the \emph{device-dependent} two-way ccq secret-key capacity vanishes identically: $K_{\ccq}^{\leftrightarrow}(\rho_{AB},M,N) = K_{\DI}^{\leftrightarrow}(P) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume $p_{10}=0$ (the case $p_{01}=0$ follows by exchanging $A\leftrightarrow B$). Define $E_1:=\sqrt{M_0}\otimes(\sqrt{N_1})^T$ and $E_2:=\sqrt{M_1}\otimes(\sqrt{N_0})^T$, where $(\cdot)^T$ is transpose in the basis for which $\rho_{AB}^{T_B}\succeq 0$. Because $N_b\succeq 0$, $(\sqrt{N_b})^T$ is Hermitian PSD and satisfies $((\sqrt{N_b})^T)^2 = N_b^T$. Setting $A_{ab}:=\sqrt{M_a}\otimes\sqrt{N_b}$, the $2\times 2$ block operator
+\[
+  W \;:=\; \begin{pmatrix} E_1 \\ E_2 \end{pmatrix} \rho_{AB}^{T_B} \begin{pmatrix} E_1^\dagger & E_2^\dagger \end{pmatrix}
+  \;=\; \begin{pmatrix}
+    \big(A_{01}\,\rho_{AB}\,A_{01}\big)^{T_B} &
+    \big(A_{00}\,\rho_{AB}\,A_{11}\big)^{T_B} \\
+    \big(A_{11}\,\rho_{AB}\,A_{00}\big)^{T_B} &
+    \big(A_{10}\,\rho_{AB}\,A_{10}\big)^{T_B}
+  \end{pmatrix}
+\]
+is positive semidefinite. Its bottom-right block satisfies $\Tr(W_{22}) = \Tr[\rho_{AB}(M_1\otimes N_0)] = p_{10} = 0$, so $W_{22}=0$. By block positivity (\texttt{CoreAlgebra.psd\_2x2\_zero\_diag\_kills\_offdiag}), $W_{12}=0$, and inverting the partial transpose yields $A_{00}\rho_{AB}A_{11}=0$. Setting $|\psi_{ab}\rangle := (A_{ab}\otimes\mathbb{I}_E)|\Psi\rangle$, a direct basis expansion gives the exact Frobenius identity
+\[
+  \Tr_E(\tilde\rho_{E|00}\tilde\rho_{E|11}) \;=\; \big\|\Tr_E(|\psi_{00}\rangle\langle\psi_{11}|)\big\|_2^2 \;=\; \big\|A_{00}\,\rho_{AB}\,A_{11}\big\|_2^2 \;=\; 0,
+\]
+so $\tilde\rho_{E|00}\perp\tilde\rho_{E|11}$. Measuring $\{\Pi_0,\Pi_1\}$ gives $P(1,0,\tilde E)=0$ (from $p_{10}=0$), $P(1,1,0)=0$ (since $\Pi_0\perp\tilde\rho_{E|11}$), and $P(0,0,1)=0$ (since $\Pi_1\perp\tilde\rho_{E|00}$). Thus $A=0$ deterministically given $\tilde E=0$, and $B=1$ deterministically given $\tilde E=1$, so $I(A:B|\tilde E)=0$ (proved in \texttt{CoreAlgebra.lean}). Since classical post-processing $E\to\tilde E$ only weakens Eve, $K_{\ccq}^{\leftrightarrow}(\rho_{AB},M,N)\le I(A:B\downarrow E)\le I(A:B|\tilde E)=0$.
+\end{proof}
+
+\begin{remark}[Implications for Zero-Error DIQKD and Sifted PPT Protocols]
+Theorem~\ref{thm:struct} immediately kills the Wooltorton--Brown--Colbeck zero-error exposed-boundary mechanism~\cite{WBC2024} for every PPT state in every dimension, and explains why Horodecki PPT private bits~\cite{HHHO2005} strictly require \emph{both} $p_{01}>0$ and $p_{10}>0$. For sifted protocols with inconclusive outcomes $\{\Pi_0,\Pi_1,\Pi_\perp\}$ and $\{\Sigma_0,\Sigma_1,\Sigma_\perp\}$, the post-selected state $\rho_{\mathrm{acc}}\propto (F_A\otimes F_B)\rho_{AB}(F_A\otimes F_B)$ ($F_A=\sqrt{\Pi_0+\Pi_1}$, $F_B=\sqrt{\Sigma_0+\Sigma_1}$) remains PPT; hence whenever $\mathrm{rank}(\Pi_0+\Pi_1)\le 2$ and $\mathrm{rank}(\Sigma_0+\Sigma_1)\le 3$ (e.g., all rank-$1$ binary sifting in $3\times 3$), $\rho_{\mathrm{acc}}$ is separable by the Horodecki criterion~\cite{Horodecki1996} and $K_{\DI}^{\mathrm{sift}}\le K_D(\rho_{\mathrm{acc}})=0$ identically (\emph{Local-Filter Rank Barrier}).
+\end{remark}
+
+\begin{lemma}[Exact One-Way Degradedness and Two-Way Zero Intrinsic Information for CC Attacks]\label{lem:cc}
+Let $P = q P_{\Q} + (1-q) P_{\Loc}$ be any convex-combination attack with unnormalized quantum block $Q_{ab}=q P_{\Q}(a,b)\le P_{ab}$ and local block $L_{ab}=P_{ab}-Q_{ab}\ge 0$.
+\begin{enumerate}
+  \item \textbf{Binary one-way degradedness:} For $(a,b)\in\{0,1\}^2$ with $q_0=Q_{00}+Q_{01}>0$ and $q_1=Q_{10}+Q_{11}>0$, if $p_{01}/q_0 + p_{10}/q_1 \ge 1$ and $p_{00}/q_0 + p_{11}/q_1 \ge 1$, then $A\to B$ is stochastically degraded w.r.t.\ $A\to E$, so $K_{\to}(A:B\|E)=0$.
+  \item \textbf{Binary two-way zero intrinsic information ($2\times 2$):} If $P_{01}P_{10}\ge Q_{00}Q_{11}$ and $P_{00}P_{11}\ge Q_{01}Q_{10}$, then mixing a fraction $t^*\in[0,1]$ of Eve's local $(0,1),(1,0)$ (or $(0,0),(1,1)$) symbols with $F=1$ into a single coarsened symbol $\bar E=\bot$ yields $\det(M_\bot)=0$, hence $I(A:B|\bar E)=0$ and $K_{\leftrightarrow}(A:B\|E)=0$.
+  \item \textbf{Ternary two-way zero intrinsic information ($2\times 3$):} For $(a,b)\in\{0,1\}\times\{0,1,2\}$, if there exists $r>0$ such that $Q_{1b}\le r P_{0b}$ and $r Q_{0b}\le P_{1b}$ for all $b\in\{0,1,2\}$, then $M_\bot = (1,r)^T(v_0,v_1,v_2)$ with $v_b=\max(Q_{0b},Q_{1b}/r)$ satisfies $Q\le M_\bot\le P$ entrywise and has exact rank~$1$, hence $I(A:B|\bar E)=0$ and $K_{\leftrightarrow}(A:B\|E)=0$.
+\end{enumerate}
+\end{lemma}
+All three parts are formalized in \texttt{CoreAlgebra.lean}.
+
+\section{Formal Verification and Reproducibility Audit}
+All five integer SOS certificates, all algebraic soundness lemmas, the half-integer CHSH-polytope separation witness, and the exact $\mathbb{Z}[\sqrt{42},\sqrt{131}]$ decomposition of $P_{\mathrm{VB14}}$ are verified in standalone Lean~4 (\texttt{v4.33.1}) with zero external dependencies, zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}. Table~\ref{tab:certs} and Figure~\ref{fig:certs} summarize all five SOS certificates.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Summary of all five zero-axiom Lean~4 (\texttt{v4.33.1}) integer SOS certificates.} Every certificate satisfies $S^2 M_{\mathrm{int}} = L_{\mathrm{int}} L_{\mathrm{int}}^T + R_{\mathrm{DD}}$ with strictly positive Gershgorin margins and exact $0/N$ non-commutative monomial residuals verified by pure kernel reduction (\texttt{decide}).}
+\label{tab:certs}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Certificate & Inequality & Dual $r\times r$ & Basis $n$ & Mons $N$ & Denom $D$ & Scale $S$ & Min DD Margin \\
+\midrule
+\texttt{Cert1\_I3322} & $I_{3322}\le 0$ & $40\times 40$ & $100$ & $1{,}108$ & $2^{19}$ & $2^4$ & $538{,}216$ \\
+\texttt{Cert2\_MA5\_XOR} & $M_{A_5}\le 11$ & $18\times 18$ & $26$ & $146$ & $2^{15}$ & $2^6$ & $13{,}900$ \\
+\texttt{Cert3A\_VB14\_Ceiling} & $\IVB\le \frac{1}{800}$ & $80\times 80$ & $80$ & $546$ & $2^{15}$ & $2^{15}$ & $10{,}564{,}403$ \\
+\texttt{Cert3BC} ($p_{01}$) & $\IVB\le \frac{1}{20}p_{01}$ & $41\times 41$ & $80$ & $546$ & $2^{17}$ & $2^6$ & $884{,}574$ \\
+\texttt{Cert3BC} ($p_{11}$) & $\IVB\le \frac{1}{100}p_{11}$ & $53\times 53$ & $80$ & $546$ & $3\cdot 2^{20}$ & $2^6$ & $59{,}169$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_sos_certificates_audit.pdf}
+  \caption{\textbf{Spectral and Gershgorin verification of all five Lean~4 SOS certificates.} (a)~Strictly positive normalized eigenvalue spectra of the five exact integer dual matrices $M_{\mathrm{int}}/(D\cdot\mathrm{scale})$. (b)~Minimum exact integer diagonal-dominance margins verified inside the Lean~4 kernel without \texttt{native\_decide}.}
+  \label{fig:certs}
+\end{figure}
+
+Running \texttt{./verify.sh} reproduces the entire Lean~4 kernel compilation and \texttt{\#print axioms} audit (confirming only standard Lean core axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}), the independent strict \texttt{python -W error} SymPy and exact integer verification suite, figure generation, and \LaTeX{} compilation.
+
+{\small
+\begin{thebibliography}{19}
+\bibitem{Peres1999} A.~Peres, ``All the Bell inequalities,'' \emph{Found.\ Phys.} \textbf{29}, 589--614 (1999), \href{https://arxiv.org/abs/quant-ph/9807017}{arXiv:quant-ph/9807017}.
+\bibitem{VertesiBrunner2014} T.~V\'ertesi and N.~Brunner, ``Disproving the Peres conjecture by showing Bell nonlocality from bound entanglement,'' \emph{Nature Commun.} \textbf{5}, 5297 (2014), \href{https://arxiv.org/abs/1405.4502}{arXiv:1405.4502}.
+\bibitem{YuOh2015} S.~Yu and C.~H.~Oh, ``Family of nonlocal bound entangled states,'' \emph{Phys.\ Rev.\ A} \textbf{95}, 032111 (2017), \href{https://arxiv.org/abs/1509.08991}{arXiv:1509.08991}.
+\bibitem{PalVertesi2017} K.~F.~P\'al and T.~V\'ertesi, ``Family of Bell inequalities violated by higher-dimensional bound entangled states,'' \emph{Phys.\ Rev.\ A} \textbf{96}, 022123 (2017), \href{https://arxiv.org/abs/1704.08600}{arXiv:1704.08600}.
+\bibitem{HHHO2005} K.~Horodecki, M.~Horodecki, P.~Horodecki, and J.~Oppenheim, ``Secure key from bound entanglement,'' \emph{Phys.\ Rev.\ Lett.} \textbf{94}, 160502 (2005).
+\bibitem{HHHO2009} K.~Horodecki, M.~Horodecki, P.~Horodecki, and J.~Oppenheim, ``General paradigm for distilling classical key from quantum states,'' \emph{IEEE Trans.\ Inf.\ Theory} \textbf{55}, 1898--1929 (2009).
+\bibitem{ArnonFriedmanLeditzky2021} R.~Arnon-Friedman and F.~Leditzky, ``Upper bounds on device-independent quantum key distribution rates and a revised Peres conjecture,'' \emph{IEEE Trans.\ Inf.\ Theory} \textbf{67}, 6606--6618 (2021), \href{https://arxiv.org/abs/2005.12325}{arXiv:2005.12325}.
+\bibitem{TanLimRenner2020} E.~Y.-Z.~Tan, C.~C.-W.~Lim, and R.~Renner, ``Advantage distillation for device-independent quantum key distribution,'' \emph{Phys.\ Rev.\ Lett.} \textbf{124}, 020502 (2020), \href{https://arxiv.org/abs/1903.10535}{arXiv:1903.10535}.
+\bibitem{CFH2021} M.~Christandl, R.~Ferrara, and K.~Horodecki, ``Upper bounds on device-independent quantum key distribution,'' \emph{Phys.\ Rev.\ Lett.} \textbf{126}, 160501 (2021), \href{https://arxiv.org/abs/2005.13511}{arXiv:2005.13511}.
+\bibitem{WBC2024} L.~Wooltorton, P.~Brown, and R.~Colbeck, ``Device-independent quantum key distribution with arbitrarily small nonlocality,'' \emph{Phys.\ Rev.\ Lett.} \textbf{132}, 210802 (2024), \href{https://arxiv.org/abs/2309.09650}{arXiv:2309.09650}.
+\bibitem{Moroder2013} T.~Moroder, J.-D.~Bancal, Y.-C.~Liang, M.~Hofmann, and O.~G\"uhne, ``Device-independent entanglement quantification and related applications,'' \emph{Phys.\ Rev.\ Lett.} \textbf{111}, 030501 (2013), \href{https://arxiv.org/abs/1302.1336}{arXiv:1302.1336}.
+\bibitem{Farkas2021} M.~Farkas, M.~Balanz\'o-Juand\'o, K.~\L{}ukanowski, J.~Ko\l{}ody\'nski, and A.~Ac\'in, ``Bell nonlocality is not sufficient for the security of standard device-independent quantum key distribution protocols,'' \emph{Phys.\ Rev.\ Lett.} \textbf{127}, 050503 (2021).
+\bibitem{Lukanowski2023} K.~\L{}ukanowski, M.~Balanz\'o-Juand\'o, M.~Farkas, A.~Ac\'in, and J.~Ko\l{}ody\'nski, ``Upper bounds on key rates in device-independent quantum key distribution based on convex-combination attacks,'' \emph{Quantum} \textbf{7}, 1199 (2023).
+\bibitem{CollinsGisin2004} D.~Collins and N.~Gisin, ``A relevant two qubit Bell inequality inequivalent to the CHSH inequality,'' \emph{J.\ Phys.\ A: Math.\ Gen.} \textbf{37}, 1775 (2004).
+\bibitem{Sliwa2003} C.~\'Sliwa, ``Symmetries of the Bell correlation inequalities,'' \emph{Phys.\ Lett.\ A} \textbf{317}, 165--168 (2003).
+\bibitem{Avis2005} D.~Avis, H.~Imai, T.~Ito, and Y.~Sasaki, ``Two-party Bell inequalities derived from combinatorics via triangular elimination,'' \emph{J.\ Phys.\ A: Math.\ Gen.} \textbf{38}, 10971 (2005).
+\bibitem{CsiszarKorner1978} I.~Csisz\'ar and J.~K\"orner, ``Broadcast channels with confidential messages,'' \emph{IEEE Trans.\ Inf.\ Theory} \textbf{24}, 339--348 (1978).
+\bibitem{Horodecki1996} M.~Horodecki, P.~Horodecki, and R.~Horodecki, ``Separability of mixed states: necessary and sufficient conditions,'' \emph{Phys.\ Lett.\ A} \textbf{223}, 1--8 (1996).
+\end{thebibliography}
+}
+\end{document}
