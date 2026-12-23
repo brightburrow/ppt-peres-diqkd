@@ -37,11 +37,11 @@
 \newcommand{\IVB}{I_{\mathrm{VB}}}
 
 \title{\textbf{Exact Algebraic Certificates for the Peres and Revised Peres Conjectures:\\
-Zero-Axiom Dimension-Independent Bounds Across $(3,2;3,2)$, Non-CHSH\\
+Zero-Custom-Axiom Dimension-Independent Bounds Across $(3,2;3,2)$, Non-CHSH\\
 XOR Games, and the V\'ertesi--Brunner Scenario}}
 
 \author{BrightBurrow Labs\\
-\texttt{support@brightburrow.org} \quad\textbar\quad \url{https://brightburrowlabs.com}}
+\texttt{research@brightburrowlabs.com} \quad\textbar\quad \url{https://brightburrowlabs.com}}
 
 \date{December 2026}
 
@@ -97,7 +97,7 @@ identically across all canonical monomials $y_m$. On boundary facets (such as $I
   S^2 M_{\mathrm{int}} \;=\; L_{\mathrm{int}} L_{\mathrm{int}}^T + R_{\mathrm{DD}}, \qquad
   (R_{\mathrm{DD}})_{ii} > \sum_{j\neq i} |(R_{\mathrm{DD}})_{ij}| \quad \forall i\in\{0,\dots,r-1\}.
 \end{equation}
-In \texttt{CoreAlgebra.lean} and \texttt{CertCheckers.lean}, we prove symbolically (zero axioms) that~\eqref{eq:cholesky-dd} implies $v^T M_{\mathrm{int}} v \ge 0$ for every integer (hence real) vector $v$, and $\Tr((R^T M_{\mathrm{int}} R)\Gamma)\ge 0$ for every PSD Gram matrix $\Gamma$.
+In \texttt{CoreAlgebra.lean} and \texttt{CertCheckers.lean}, we prove symbolically (zero custom axioms; using only standard Lean~4 core axioms \texttt{propext} and \texttt{Quot.sound} in \texttt{CoreAlgebra.lean}, plus \texttt{Classical.choice} in \texttt{CertCheckers.lean}, while all six \texttt{Cert3D\_VB14\_FullTwoWay} theorems use zero axioms at all) that~\eqref{eq:cholesky-dd} implies $v^T M_{\mathrm{int}} v \ge 0$ for every integer (hence real) vector $v$, and $\Tr((R^T M_{\mathrm{int}} R)\Gamma)\ge 0$ for every PSD Gram matrix $\Gamma$.
 
 \section{Theorem 1: Exact Peres and Revised Peres Conjectures for \texorpdfstring{$(3,2;3,2)$}{(3,2;3,2)}}
 In the $(3,2;3,2)$ Bell scenario (three dichotomic measurements per party), Collins and Gisin~\cite{CollinsGisin2004} and \'Sliwa~\cite{Sliwa2003} proved that the local polytope $\Loc_{(3,2;3,2)}$ has only two nontrivial Bell facet classes: CHSH and $I_{3322}$, where in Collins--Gisin coordinates ($p(a=0|x)=m_A(x)$, $p(b=0|y)=m_B(y)$, $p(0,0|x,y)=p_{xy}$):
@@ -201,7 +201,7 @@ Parts~(1) and~(2) are established by the ceiling (\texttt{Cert3A\_VB14\_Ceiling.
 \begin{equation}\label{eq:hyperbola}
   (q_0 - v)(q_1 - v) \;=\; 2 v^2.
 \end{equation}
-Since all four deterministic outcomes $(a_0,b_1)\in\{0,1\}^2$ occur on local vertices of $\Loc_{(3,2;2,[3,2])}$ with $\IVB=0$, Eve implements $P_{\mathrm{Eve}} = q P_{\Q}^\delta + (1-q) P_{\Loc}$ whenever $q_0\le p_{00}$ and $q_1\le p_{11}$. Choosing $q_0=\min(p_{00}, 3v)\in[\frac{6}{5}v, 3v]$ gives $q_1 = v + \frac{2v^2}{q_0-v}\le 11v < 20v\le p_{01} < 100v\le p_{11}$. By Lemma~\ref{lem:cc} below, $\frac{p_{01}}{q_0}\ge\frac{20}{3}>1$ degrades $A\to E$ to $A\to B$, while $\frac{p_{01}}{q_1}\ge\frac{20}{11}>1$ degrades $B\to E$ to $B\to A$; by the Csisz\'ar--K\"orner theorem~\cite{CsiszarKorner1978}, both one-way capacities vanish identically (formalized in \texttt{Cert3BC\_VB14\_KeyBounds.universal\_oneway\_both\_directions\_degraded}). For Part (4), \texttt{Cert3D\_VB14\_FullTwoWay.lean} verifies~\eqref{eq:vb14-exact-decomp} exactly in $\mathbb{Z}[\sqrt{42},\sqrt{131}]$, certifies $\lambda_k^{\mathrm{loc}}>0$ (including an exact squaring proof $115{,}904^2 > 131\cdot 10{,}080^2$ for the smallest weight $\lambda_2^{\mathrm{loc}}\approx 1.14\times 10^{-7}$), and checks Lemma~\ref{lem:cc}(2)--(3) on both $y=1$ (pure rational arithmetic, $15.0\times$ margin) and $y=0$ (explicit row ratio $r=100$, $18.8\times$ margin). Figure~\ref{fig:vb14} illustrates both the universal phase diagram and the two-way safety factors.
+Since all four deterministic outcomes $(a_0,b_1)\in\{0,1\}^2$ occur on local vertices of $\Loc_{(3,2;2,[3,2])}$ with $\IVB=0$, Eve implements $P_{\mathrm{Eve}} = q P_{\Q}^\delta + (1-q) P_{\Loc}$ whenever $q_0\le p_{00}$ and $q_1\le p_{11}$. Choosing $q_0=\min(p_{00}, 3v)\in[\frac{6}{5}v, 3v]$ gives $q_1 = v + \frac{2v^2}{q_0-v}\le 11v < 20v\le p_{01} < 100v\le p_{11}$. By Lemma~\ref{lem:cc} below, $\frac{p_{01}}{q_0}\ge\frac{20}{3}>1$ degrades $A\to E$ to $A\to B$, while $\frac{p_{01}}{q_1}\ge\frac{20}{11}>1$ degrades $B\to E$ to $B\to A$; by the Csisz\'ar--K\"orner theorem~\cite{CsiszarKorner1978}, both one-way capacities vanish identically (formalized in \texttt{Cert3BC\_VB14\_KeyBounds.universal\_oneway\_both\_directions\_degraded}). For Part (4), \texttt{Cert3D\_VB14\_FullTwoWay.lean} verifies~\eqref{eq:vb14-exact-decomp} exactly in $\mathbb{Z}[\sqrt{42},\sqrt{131}]$, certifies $\lambda_k^{\mathrm{loc}}>0$ (including an exact squaring proof $115{,}904^2 > 131\cdot 10{,}080^2$ for the smallest weight $\lambda_2^{\mathrm{loc}}\approx 1.14\times 10^{-7}$), and checks Lemma~\ref{lem:cc}(2)--(3) on both $y=1$ (pure rational arithmetic, $15.0\times$ margin) and $y=0$ (explicit row ratio $r=100$, $18.8\times$ margin). Reducing the full-statistics $|\psi_4\rangle$ quantum weight below $\lambda_4 = 27/6884$ further widens these two-way safety factors: at the exact rational weight $q = 1/500 = 0.002$ (an exact $5$-orbit, $15$-vertex decomposition over $\mathbb{Q}(\sqrt{42},\sqrt{131})$ with strictly positive weights), the margins reach $57.7\times$ ($y=1$) and $72.2\times$ ($y=0$), and at the exact LP minimum $q_{\min} = \IVB(P_{\mathrm{VB14}})/\IVB(|\psi_4\rangle) \approx 0.001989$ (an exact $4$-orbit, $12$-vertex decomposition), they reach $58.4\times$ ($y=1$) and $73.0\times$ ($y=0$); meanwhile, the two-qubit hyperbola attack on $(I_{\mathrm{VB}}, P_{x,1})$ achieves $p_{01}p_{10}/((3+2\sqrt{2})v^2) \approx 98.2\times$ (all symbolically verified in \texttt{scripts/verify\_all\_python.py}). Figure~\ref{fig:vb14} illustrates both the universal phase diagram and the two-way safety factors.
 \end{proof}
 
 \begin{figure}[t]
@@ -261,7 +261,7 @@ All five integer SOS certificates, all algebraic soundness lemmas, the half-inte
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Summary of all five zero-axiom Lean~4 (\texttt{v4.33.1}) integer SOS certificates.} Every certificate satisfies $S^2 M_{\mathrm{int}} = L_{\mathrm{int}} L_{\mathrm{int}}^T + R_{\mathrm{DD}}$ with strictly positive Gershgorin margins and exact $0/N$ non-commutative monomial residuals verified by pure kernel reduction (\texttt{decide}).}
+\caption{\textbf{Summary of all five zero-custom-axiom Lean~4 (\texttt{v4.33.1}) integer SOS certificates.} Every certificate satisfies $S^2 M_{\mathrm{int}} = L_{\mathrm{int}} L_{\mathrm{int}}^T + R_{\mathrm{DD}}$ with strictly positive Gershgorin margins and exact $0/N$ non-commutative monomial residuals verified by pure kernel reduction (\texttt{decide}).}
 \label{tab:certs}
 \footnotesize
 \setlength{\tabcolsep}{5pt}

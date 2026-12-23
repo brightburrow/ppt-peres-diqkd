@@ -1,14 +1,14 @@
 /-
-  Cert1_I3322.lean — Theorem 1: Exact Zero-Axiom Proof of the Peres & Revised Peres Conjectures
+  Cert1_I3322.lean — Theorem 1: Exact Zero-Custom-Axiom Proof of the Peres & Revised Peres Conjectures
   for the ENTIRE (3,2; 3,2) Bell Scenario Across ALL Dimensions d ∈ [2, ∞]!
 
-  Certifies in pure Lean 4 v4.33.1 kernel arithmetic (zero Mathlib, zero axioms, zero sorry, zero native_decide):
+  Certifies in pure Lean 4 v4.33.1 kernel arithmetic (zero Mathlib, zero custom axioms, zero sorry, zero native_decide):
   1. Exact 40×40 integer matrix M_int over denominator 2^19 = 524288 is strictly positive definite
      via exact integer Cholesky + Strict Diagonal Dominance (S = 16, λ_min(M_int / 2^19) ≈ +0.009738).
   2. Exact non-commutative projector algebra identity across ALL 1,108 canonical monomials:
        -2^19 * I_3322 = Tr((Rᵀ M_int R) G) + Tr((R_ptᵀ M_int R_pt) G^{PT_B})
      verified directly via Lean 4's own `reducePartyWord` and `evalMonomialKey`.
-  3. Exact closed-form 4-square SOS identity proving CHSH ≤ 2 (hence CHSH_CG ≤ 0) for ALL PPT states
+  3. Exact closed-form 2-square SOS identity proving CHSH ≤ 2 (hence CHSH_CG ≤ 0) for ALL PPT states
      in ALL dimensions via Theorem 2 (commutator averaging)!
 -/
 import CoreAlgebra

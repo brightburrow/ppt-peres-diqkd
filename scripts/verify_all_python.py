@@ -312,6 +312,57 @@ def verify_theorem_3d():
         assert np.linalg.matrix_rank(M_bot, tol=1e-12) == 1
     print("  [PASS] Explicit rank-1 Eve coarsening M_bot verified for ALL 6 key pairs (x,y) in {0,1,2}x{0,1} (I(A:B|E_bar)=0!)")
 
+    # Verify optimized full-statistics |psi_4> convex-combination attacks:
+    # (a) Exact rational q = 1/500 (5 S3-orbits, 15 vertices) -> 57.7x (y=1) / 72.2x (y=0)
+    # (b) Exact LP minimum q_min = I_VB(P_VB14)/I_VB(|psi_4>) ≈ 0.0019889 (4 S3-orbits, 12 vertices) -> 58.4x (y=1) / 73.0x (y=0)
+    keys_sorted = sorted(P_vb.keys())
+    ivb_vb = sp.simplify(sum(P_vb[(x, 1, 0, 0)] - P_vb[(x, 0, 0, pi[x])] for x in range(3)) - 2 * (P_vb[(0, 1, 0, 0)] + P_vb[(0, 1, 1, 0)]))
+    ivb_q4 = sp.simplify(sum(P_q4[(x, 1, 0, 0)] - P_q4[(x, 0, 0, pi[x])] for x in range(3)) - 2 * (P_q4[(0, 1, 0, 0)] + P_q4[(0, 1, 1, 0)]))
+    q_min_sym = sp.simplify(ivb_vb / ivb_q4)
+
+    opt_specs = [
+        ("q = 1/500 (exact rational)", sp.Rational(1, 500),
+         [(0,0,0,0,0), (0,0,1,2,0), (0,0,1,2,1), (1,1,1,0,0), (1,1,1,0,1)], 57.7, 72.2),
+        ("q_min = I_VB(VB14)/I_VB(|psi_4>)", q_min_sym,
+         [(0,0,0,0,0), (0,0,1,2,0), (0,0,1,2,1), (1,1,1,0,1)], 58.3, 73.0),
+    ]
+    for opt_lbl, q_opt, reps_opt, min_m1, min_m0 in opt_specs:
+        orbs_opt = [s3_orbit(r) for r in reps_opt]
+        M_opt = sp.Matrix([[sp.Rational(sum(1 for vt in orb if vt[x] == ai and (vt[3] if y == 0 else vt[4]) == bi), len(orb))
+                            for orb in orbs_opt] for (x, y, ai, bi) in keys_sorted])
+        rhs_opt = sp.Matrix([P_vb[k] - q_opt * P_q4[k] for k in keys_sorted])
+        sol_opt, params_opt = M_opt.gauss_jordan_solve(rhs_opt)
+        assert len(params_opt) == 0, f"{opt_lbl}: unexpected free parameters!"
+        assert sp.simplify(M_opt * sol_opt - rhs_opt) == sp.zeros(len(keys_sorted), 1), f"{opt_lbl}: symbolic residual nonzero!"
+        assert sp.simplify(q_opt + sum(sol_opt) - 1) == 0, f"{opt_lbl}: weights do not sum to 1!"
+        assert all(float(w.evalf(50)) > 0 for w in sol_opt), f"{opt_lbl}: non-positive orbit weight!"
+        for x in range(3):
+            P00, P01, P10, P11 = [float(P_vb[(x,1,a_i,b_i)].evalf(30)) for a_i in (0,1) for b_i in (0,1)]
+            Q00, Q01, Q10, Q11 = [float((q_opt*P_q4[(x,1,a_i,b_i)]).evalf(30)) for a_i in (0,1) for b_i in (0,1)]
+            m_y1 = (P01 * P10) / (Q00 * Q11)
+            assert m_y1 > min_m1 and (P00 * P11) > 80000.0 * (Q01 * Q10)
+            P23 = np.array([[float(P_vb[(x,0,a_i,b_i)].evalf(30)) for b_i in range(3)] for a_i in range(2)])
+            Q23 = np.array([[float((q_opt*P_q4[(x,0,a_i,b_i)]).evalf(30)) for b_i in range(3)] for a_i in range(2)])
+            r_lo = max(Q23[1, b] / P23[0, b] for b in range(3))
+            r_hi = min(P23[1, b] / Q23[0, b] for b in range(3))
+            m_y0 = r_hi / r_lo
+            assert m_y0 > min_m0
+            r_mid = np.sqrt(r_lo * r_hi)
+            v_vec = np.maximum(Q23[0], Q23[1] / r_mid)
+            M_bot = np.vstack([v_vec, r_mid * v_vec])
+            assert np.all(M_bot >= Q23 - 1e-15) and np.all(M_bot <= P23 + 1e-15)
+            assert np.linalg.matrix_rank(M_bot, tol=1e-12) == 1
+        print(f"  [PASS] Optimized full-stats |psi_4> attack [{opt_lbl}]: q={float(q_opt.evalf(10)):.7f}, "
+              f"{len(orbs_opt)} orbits ({sum(len(o) for o in orbs_opt)} vertices), 0/30 symbolic error, "
+              f"margins y=1 {m_y1:.2f}x, y=0 {m_y0:.2f}x")
+
+    # Also verify exact 2-qubit hyperbola two-way margin on VB14 (98.24x)
+    v_f = float(ivb_vb.evalf(30))
+    P00, P01, P10, P11 = [float(P_vb[(0,1,a_i,b_i)].evalf(30)) for a_i in (0,1) for b_i in (0,1)]
+    hyp_margin = (P01 * P10) / ((3.0 + 2.0 * np.sqrt(2.0)) * v_f * v_f)
+    assert P00 >= (1.0 + np.sqrt(2.0)) * v_f and hyp_margin > 98.2
+    print(f"  [PASS] 2-qubit hyperbola (I_VB, P_{{x,1}}) two-way margin on VB14: {hyp_margin:.2f}x")
+
 def verify_theorem_4():
     print("\n=== 5. Verifying Theorem 4: Zero-Key Z-Channel Theorem (4B) & 2-Qubit Hyperbola (4C) ===")
     # Test 4B on VB14 PPT state + general non-projective POVMs with p10 == 0!

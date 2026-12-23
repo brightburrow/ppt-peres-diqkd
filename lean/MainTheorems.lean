@@ -1,9 +1,9 @@
 /-
-  MainTheorems.lean — Top-Level Master Verification & Zero-Axiom Audit (Lean 4 v4.33.1)
+  MainTheorems.lean — Top-Level Master Verification & Zero-Custom-Axiom Audit (Lean 4 v4.33.1)
 
   Imports ALL 7 standalone modules (zero Mathlib, zero custom axioms, zero sorry, zero native_decide)
   and prints the exact kernel axiom footprint of every main theorem:
-    - Theorem 1: Peres & Revised Peres Conjectures for the ENTIRE (3,2; 3,2) scenario (I_3322 ≤ 0 & CHSH ≤ 0)
+    - Theorem 1: Peres & Revised Peres Conjectures for the ENTIRE (3,2; 3,2) scenario (I_3322 ≤ 0 & CHSH ≤ 2)
     - Theorem 2: Universal PPT-NPA(1+A+B+AB) == Classical Bipartite Lasserre-2 + Non-CHSH 5×5 facet M_A5 ≤ 11
                  (with exact witness proving CHSH-sum bounds strictly fail at 11.5 > 11)
     - Theorem 3A: Universal dimension-independent PPT ceiling I_VB(ρ_PPT) ≤ 1/800

@@ -10,7 +10,7 @@ Generate 3 publication-quality figures for the BrightBurrow Labs manuscript:
       certified PPT-NPA(80x80) boundaries (p_01 >= 20v, p_11 >= 100v, I_VB <= 1/800),
       the exact 3x3 Vertesi-Brunner point (98.2x two-way margin), and Theorem 4B Z-channel wall.
   - figures/fig3_sos_certificates_audit.pdf / .png
-      Exact spectral & diagonal-dominance margins of all 5 zero-axiom Lean 4 SOS certificates
+      Exact spectral & diagonal-dominance margins of all 5 zero-custom-axiom Lean 4 SOS certificates
       (I_3322 40x40, M_A5 18x18, I_VB<=1/800 80x80, I_VB<=p01/20 41x41, I_VB<=p11/100 53x53).
 """
 import os
@@ -136,12 +136,13 @@ def make_fig2():
     # Panel B: Two-Way Zero Intrinsic Information Margins on VB14 (Log scale!)
     # Compare:
     #   1) 2-qubit hyperbola (I_VB, P_{x,1}) protocol: 98.2x margin
-    #   2) Full 15-dim statistics |psi_4> attack (q = 1/500): y=1 58.4x, y=0 73.0x
+    #   2) Full 15-dim statistics |psi_4> attack (q_min = I_VB(VB14)/I_VB(|psi_4>) ≈ 1/503): y=1 58.4x, y=0 73.0x
+    #      (exact rational q = 1/500 gives y=1 57.7x, y=0 72.2x)
     #   3) Exact eigenstate |psi_4> attack (q = lambda_4 = 27/6884, Lean 4 Thm 3D): y=1 15.0x, y=0 18.8x
     bars_lbl = [
         "Hyperbola $(I_{\\mathrm{VB}}, P_{x,1})$\n$y=1$ binary",
-        "Full-stats $|\\psi_4\\rangle$ ($q=\\frac{1}{500}$)\n$y=1$ binary",
-        "Full-stats $|\\psi_4\\rangle$ ($q=\\frac{1}{500}$)\n$y=0$ ternary",
+        "Full-stats $|\\psi_4\\rangle$ ($q_{\\min}\\approx\\frac{1}{503}$)\n$y=1$ binary",
+        "Full-stats $|\\psi_4\\rangle$ ($q_{\\min}\\approx\\frac{1}{503}$)\n$y=0$ ternary",
         "Lean 4 Thm 3D ($q=\\lambda_4$)\n$y=1$ binary",
         "Lean 4 Thm 3D ($q=\\lambda_4$)\n$y=0$ ternary",
     ]
